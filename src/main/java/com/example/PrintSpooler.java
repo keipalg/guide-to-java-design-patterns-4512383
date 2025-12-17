@@ -1,15 +1,16 @@
 package com.example;
 
-public final class PrintSpooler {
+// Change final class to enum to implement singleton pattern
+// Enums in Java are guaranteed to be thread-safe.
+public enum PrintSpooler {
 
-    private static PrintSpooler INSTANCE;
+    // Remove private static PrintSpooler and just leave INSTANCE
+    INSTANCE;
 
     private PrintSpooler() {}
 
     public static PrintSpooler getInstance() {
-        if (INSTANCE == null) {
-            INSTANCE = new PrintSpooler();
-        }
+        // Remove the whole if statement
         return INSTANCE;
     }
 
