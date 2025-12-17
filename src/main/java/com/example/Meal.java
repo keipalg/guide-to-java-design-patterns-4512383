@@ -16,4 +16,6 @@ public abstract class Meal {
         this.price = price;
     }
 
+    // Add clone method
+    public abstract Meal clone();
 }
