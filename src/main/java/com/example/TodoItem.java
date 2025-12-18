@@ -1,6 +1,6 @@
 package com.example;
 
-public class TodoItem {
+public class TodoItem implements Completable {
 
     private final String description;
     private boolean completed = false;
@@ -13,4 +13,8 @@ public class TodoItem {
         completed = true;
     }
 
+    @Override
+    public void isCompleted() {
+        System.out.println("Todo Item: \"" + description + "\" is completed " + completed);
+    }
 }
