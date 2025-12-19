@@ -8,9 +8,10 @@ public class App {
         var ticket = new Ticket();
         var assignee = new Assignee();
 
-        assignee.pickUpTicket(ticket, board);
+        var mediator = new Mediator(ticket, assignee, board);
+        mediator.pickUpTicket();
         System.out.println();
-        assignee.resolveTicket(ticket, board);
+        mediator.resolveTicket();
 
 
     }
