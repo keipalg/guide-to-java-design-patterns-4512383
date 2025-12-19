@@ -6,9 +6,14 @@ public class App {
 
         var message = "Hello World";
         var request = new LoggerRequest(message, LoggerRequest.LoggerType.CONSOLE);
-        Logger logger = new ConsoleLogger();
+        Logger logger = buildChain();
         logger.log(request);
 
+    }
+
+    private static Logger buildChain() {
+        var fileLogger = new FileLogger(null);
+        return new ConsoleLogger(fileLogger);
     }
 
 }
