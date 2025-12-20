@@ -15,6 +15,11 @@ public class File implements FileSystemElement {
         return name;
     }
 
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+    }
+
     public int getSize() {
         return size;
     }

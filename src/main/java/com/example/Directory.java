@@ -25,4 +25,9 @@ public class Directory implements FileSystemElement {
         return elements;
     }
 
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+    }
+
 }
